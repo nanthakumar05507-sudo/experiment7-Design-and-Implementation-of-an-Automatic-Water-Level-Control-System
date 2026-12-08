@@ -4,7 +4,7 @@
 
 To design and implement a **Water Level Indicator using STM32 Nucleo-L031K6** that measures the water level using an analog input and displays the water level as **LOW, MEDIUM, or HIGH** on the Wokwi Serial Monitor.
 
----
+
 
 ## Components Required
 
@@ -14,7 +14,7 @@ To design and implement a **Water Level Indicator using STM32 Nucleo-L031K6** th
 - Virtual Serial Monitor
 - Connecting wires
 
----
+
 
 ## Theory
 
@@ -37,7 +37,7 @@ The ADC value is converted into a percentage, and the water level is classified 
 
 The water-level information is displayed on the **Wokwi Serial Monitor** using UART communication.
 
----
+
 
 ## Pin Configuration
 
@@ -49,7 +49,7 @@ The water-level information is displayed on the **Wokwi Serial Monitor** using U
 | USART2 TX | PA2 | Serial data transmission |
 | USART2 RX | PA15 | Serial data reception |
 
----
+
 
 ## Block Diagram
 
@@ -80,7 +80,7 @@ The water-level information is displayed on the **Wokwi Serial Monitor** using U
    Water Level Display
 ~~~
 
----
+
 
 ## Water Level Classification
 
@@ -90,7 +90,7 @@ The water-level information is displayed on the **Wokwi Serial Monitor** using U
 | Medium | 31–70% | MEDIUM |
 | High | 71–100% | HIGH |
 
----
+
 
 ## Algorithm
 
@@ -110,12 +110,22 @@ The water-level information is displayed on the **Wokwi Serial Monitor** using U
 14. Wait for one second.
 15. Repeat continuously.
 
----
+
 
 ## Program
+// A closed float switch pulls its input LOW.
+uint8_t lowReached = HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_0) == GPIO_PIN_RESET;
+uint8_t midReached = HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_1) == GPIO_PIN_RESET;
+uint8_t fullReached = HAL_GPIO_ReadPin(GPIOB, GPIO_PIN_0) == GPIO_PIN_RESET;
 
+HAL_GPIO_WritePin(GPIOA, GPIO_PIN_6,
+                  lowReached ? GPIO_PIN_SET : GPIO_PIN_RESET);
+HAL_GPIO_WritePin(GPIOA, GPIO_PIN_7,
+                  midReached ? GPIO_PIN_SET : GPIO_PIN_RESET);
+HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5,
+                  fullReached ? GPIO_PIN_SET : GPIO_PIN_RESET);
 
-## Circuit Connections
+HAL_Delay(50);
 
 ### Potentiometer
 
@@ -128,8 +138,7 @@ The water-level information is displayed on the **Wokwi Serial Monitor** using U
 ---
 
 ## Circuit Diagram
-
-~~~text
+ ~~~
               Potentiometer
          (Water Level Sensor)
         +--------------------+
@@ -154,10 +163,8 @@ GND  ---| GND                |
               | UART
               v
        Wokwi Serial Monitor
+
 ~~~
-
----
-
 ## Procedure
 
 1. Open **Wokwi**.
