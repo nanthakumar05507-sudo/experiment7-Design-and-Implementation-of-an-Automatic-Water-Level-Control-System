@@ -183,32 +183,10 @@ GND  ---| GND                |
 ---
 
 ## Expected Output
+<img width="1599" height="899" alt="WhatsApp Image 2026-12-09 at 10 55 02" src="https://github.com/user-attachments/assets/13555400-0386-4fe2-9f62-a6171713eee2" />
 
-### Low Water Level
 
-~~~text
-ADC Value: 800
-Water Level: 19%
-Status: LOW
-~~~
 
-### Medium Water Level
-
-~~~text
-ADC Value: 2200
-Water Level: 53%
-Status: MEDIUM
-~~~
-
-### High Water Level
-
-~~~text
-ADC Value: 3500
-Water Level: 85%
-Status: HIGH
-~~~
-
----
 
 ## Working
 
